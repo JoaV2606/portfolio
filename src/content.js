@@ -46,7 +46,7 @@ export const skills = [
       { name: 'Git', icon: SiGit, color: '#f46a50' },
       { name: 'GitHub', icon: SiGithub, color: '#f3e6ee' },
       { name: 'Vite', icon: SiVite, color: '#b78cff' },
-      { name: 'GitHub Pages', icon: SiGithubpages, color: '#efb1c4' },
+      { name: 'GitHub Pages', icon: SiGithubpages, color: '#edb29b' },
     ],
   },
 ];
@@ -61,7 +61,7 @@ export const projects = [
     demo: 'https://joav2606.github.io/Te-Estorbas/',
   },
   {
-    title: 'Mi portafolio', theme: 'pink', mark: 'JV', headline: 'Joaquin Vera',
+    title: 'Mi portafolio', theme: 'wine', mark: 'JV', headline: 'Joaquin Vera',
     type: 'Sitio personal', tags: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'],
     summary: 'Mi espacio para reunir proyectos, explorar animaciones y compartir lo que estoy construyendo.',
     details: 'Una web adaptable donde practico la navegación con teclado, el diseño de tarjetas y las transiciones. La publico con GitHub Pages.',
@@ -72,17 +72,17 @@ export const projects = [
 
 export const services = [
   {
-    title: 'Interfaces web', icon: CodeXml, color: '#f1abc0',
+    title: 'Interfaces web', icon: CodeXml, color: '#e9ab93',
     summary: 'Construyo interfaces con componentes reutilizables y pruebo cómo se usan en distintas pantallas.',
     details: 'En este portafolio usé React para las secciones, Tailwind CSS para los estilos y Framer Motion para el texto animado y los carruseles.',
   },
   {
-    title: 'Juegos para navegador', icon: Gamepad2, color: '#daa1e0',
+    title: 'Juegos para navegador', icon: Gamepad2, color: '#e0a095',
     summary: 'Exploro cómo una regla sencilla puede dar lugar a varios retos jugables.',
     details: 'En Te Estorbas, la mecánica de rebobinar sirve para resolver puzles. Se puede jugar en el navegador con teclado o controles táctiles.',
   },
   {
-    title: 'Publicación web', icon: Rocket, color: '#f6baaa',
+    title: 'Publicación web', icon: Rocket, color: '#e3ae7c',
     summary: 'Uso Git y GitHub para guardar cambios y publicar proyectos que cualquiera pueda probar.',
     details: 'Este portafolio se compila con Vite y se publica en GitHub Pages. El código se puede consultar en el repositorio.',
   },

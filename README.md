@@ -1,6 +1,6 @@
 # Portafolio de Joaquin Vera
 
-Recreación local del [tutorial de OualiCode](https://www.youtube.com/watch?v=lSdEulO_Csc) con React, Vite, Tailwind CSS y Framer Motion. La interfaz presenta los proyectos de Joaquin Vera y usa una paleta vino con un retrato personal.
+Recreación local del [tutorial de OualiCode](https://www.youtube.com/watch?v=lSdEulO_Csc) con React, Vite, Tailwind CSS y Framer Motion. La interfaz presenta los proyectos de Joaquin Vera y usa una paleta vino y terracota con un retrato personal.
 
 ## Ejecutar
 
