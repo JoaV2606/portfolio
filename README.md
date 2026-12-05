@@ -15,6 +15,6 @@ Abre la dirección local que imprime Vite. Para comprobar la compilación y verl
 
 ## Personalizar
 
-Edita `src/content.js` para cambiar el nombre, las habilidades, los proyectos y las áreas de trabajo. Los enlaces a repositorios, demos y perfiles sociales se muestran cuando agregas sus URL. El retrato se encuentra en `src/assets/joaquin-vera.webp`.
+Edita `src/content.js` para cambiar el nombre, las habilidades, los proyectos y las áreas de trabajo. Los enlaces a repositorios, demos y perfiles sociales se muestran cuando agregas sus URL. El retrato y la captura del juego están en `src/assets` en dos tamaños JPEG. La versión pequeña se incluye en el sitio como respaldo si falla la descarga de la imagen grande. Si reemplazas un archivo, conserva la proporción y actualiza su ancho en `srcSet`.
 
 El formulario valida los campos y prepara un borrador que se puede copiar. Al configurar un correo en `profile.email`, también aparece un botón para abrir el mensaje en la aplicación de correo.

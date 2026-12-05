@@ -3,7 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Copy, Github, Instagram, Linkedin, Mail, Phone, Play } from 'lucide-react';
 import { Carousel, DetailDialog, Header, PointerGlow, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
-import portrait from './assets/joaquin-vera.webp';
+import portrait from './assets/joaquin-vera-900.jpg';
+import portraitSmall from './assets/joaquin-vera-432.jpg?inline';
 
 const roles = [profile.role, 'Interfaces web', 'React y JavaScript'];
 
@@ -40,13 +41,26 @@ function AnimatedRole() {
   );
 }
 
+function showImageFallback({ currentTarget }) {
+  currentTarget.removeAttribute('srcset');
+}
+
 function Hero() {
   return (
     <section className="hero" id="inicio" aria-labelledby="intro-title">
       <div className="hero-layout">
-        <motion.div className="hero-art" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65 }}>
-          <img src={portrait} width="900" height="1200" alt={`Retrato de ${profile.name}`} fetchPriority="high" />
-        </motion.div>
+        <div className="hero-art">
+          <img
+            src={portraitSmall}
+            srcSet={`${portraitSmall} 432w, ${portrait} 900w`}
+            sizes="(max-width: 47rem) 64vw, (max-width: 77rem) 31vw, 24rem"
+            width="900"
+            height="1200"
+            alt={`Retrato de ${profile.name}`}
+            fetchPriority="high"
+            onError={showImageFallback}
+          />
+        </div>
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}>
           <p className="hero-greeting">Hola, soy</p>
           <h1 id="intro-title">{profile.name} <AnimatedRole /></h1>
@@ -130,11 +144,14 @@ function Work() {
               <div className="project-preview">
                 <img
                   src={project.image.src}
+                  srcSet={project.image.srcSet}
+                  sizes="(max-width: 47rem) 87vw, (max-width: 80rem) 50vw, 40rem"
                   alt={project.image.alt}
                   width={project.image.width}
                   height={project.image.height}
-                  loading="lazy"
+                  fetchPriority="low"
                   decoding="async"
+                  onError={showImageFallback}
                 />
               </div>
               <div className="project-copy">

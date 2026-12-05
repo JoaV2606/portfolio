@@ -1,4 +1,5 @@
-import teEstorbasScreenshot from './assets/te-estorbas.webp';
+import teEstorbasScreenshot from './assets/te-estorbas-1200.jpg';
+import teEstorbasScreenshotSmall from './assets/te-estorbas-512.jpg?inline';
 import { CodeXml, Gamepad2, Rocket } from 'lucide-react';
 import {
   SiCss, SiFramer, SiGit, SiGithub, SiGithubpages, SiHtml5, SiJavascript,
@@ -56,7 +57,8 @@ export const projects = [
   {
     title: 'Te Estorbas',
     image: {
-      src: teEstorbasScreenshot,
+      src: teEstorbasScreenshotSmall,
+      srcSet: `${teEstorbasScreenshotSmall} 512w, ${teEstorbasScreenshot} 1200w`,
       width: 1200,
       height: 576,
       alt: 'Partida de Te Estorbas con el personaje y su copia frente a plataformas e interruptores',
