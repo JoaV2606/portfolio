@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
-import { navigation } from './content';
+import { navigation, profile } from './content';
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -22,7 +22,7 @@ export function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#inicio" onClick={() => setOpen(false)}>Portafolio<span>.</span></a>
+      <a className="brand" href="#inicio" onClick={() => setOpen(false)}>{profile.name}<span>.</span></a>
       <button
         ref={button}
         className="menu-toggle"
@@ -218,7 +218,7 @@ export function DetailDialog({ detail, onClose }) {
         <button autoFocus className="icon-button dialog-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalles">
           <X size={20} />
         </button>
-        {detail.type && <p className="eyebrow">{detail.type} · Proyecto de ejemplo</p>}
+        {detail.type && <p className="eyebrow">{detail.type}</p>}
         <h2 id="detail-title">{detail.title}</h2>
         <p>{detail.details}</p>
         {detail.tags && <ul className="tags">{detail.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}

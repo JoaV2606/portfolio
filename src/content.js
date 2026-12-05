@@ -1,113 +1,89 @@
-import { CodeXml, Palette, Smartphone, Server, ShoppingCart, ChartNoAxesCombined } from 'lucide-react';
+import { CodeXml, Gamepad2, Rocket } from 'lucide-react';
 import {
-  SiFigma, SiFirebase, SiFramer, SiGit, SiGithub, SiGraphql, SiJavascript, SiMongodb,
-  SiNodedotjs, SiReact, SiTailwindcss, SiVite,
+  SiCss, SiFramer, SiGit, SiGithub, SiGithubpages, SiHtml5, SiJavascript,
+  SiReact, SiTailwindcss, SiVite,
 } from 'react-icons/si';
 
 export const profile = {
-  name: 'Tu nombre',
+  name: 'Joaquin Vera',
+  fullName: 'Joaquin Rodrigo Vera Chávez',
+  role: 'Desarrollador frontend',
   email: 'joaquinv2606@gmail.com',
   phone: '(+51) 919503719',
   github: 'https://github.com/JoaV2606',
   instagram: 'https://www.instagram.com/joav2606/',
   linkedin: 'https://www.linkedin.com/in/joaquin-rodrigo-vera-ch%C3%A1vez-130441341/',
-  twitter: '',
 };
 
 export const navigation = [
   ['inicio', 'Inicio'],
+  ['sobre-mi', 'Sobre mí'],
   ['habilidades', 'Habilidades'],
   ['proyectos', 'Proyectos'],
-  ['servicios', 'Servicios'],
-  ['testimonios', 'Testimonios'],
+  ['servicios', 'Lo que hago'],
 ];
 
 export const skills = [
   {
     label: 'Frontend',
     items: [
-      { name: 'React', icon: SiReact, color: '#61dafb' },
+      { name: 'HTML', icon: SiHtml5, color: '#f0846a' },
+      { name: 'CSS', icon: SiCss, color: '#bb9af6' },
       { name: 'JavaScript', icon: SiJavascript, color: '#f7df1e' },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38bdf8' },
-      { name: 'Framer Motion', icon: SiFramer, color: '#f48ef4' },
+      { name: 'React', icon: SiReact, color: '#61dafb' },
     ],
   },
   {
-    label: 'Backend',
+    label: 'Estilos y animación',
     items: [
-      { name: 'Node.js', icon: SiNodedotjs, color: '#75b558' },
-      { name: 'MongoDB', icon: SiMongodb, color: '#43c668' },
-      { name: 'Firebase', icon: SiFirebase, color: '#ffba2e' },
-      { name: 'GraphQL', icon: SiGraphql, color: '#f35cbb' },
+      { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38bdf8' },
+      { name: 'Framer Motion', icon: SiFramer, color: '#f48ef4' },
     ],
   },
   {
     label: 'Herramientas',
     items: [
       { name: 'Git', icon: SiGit, color: '#f46a50' },
-      { name: 'GitHub', icon: SiGithub, color: '#eee' },
-      { name: 'Figma', icon: SiFigma, color: '#f788af' },
+      { name: 'GitHub', icon: SiGithub, color: '#f3e6ee' },
       { name: 'Vite', icon: SiVite, color: '#b78cff' },
+      { name: 'GitHub Pages', icon: SiGithubpages, color: '#efb1c4' },
     ],
   },
 ];
 
 export const projects = [
   {
-    title: 'Norte Studio', theme: 'ember', mark: 'N', headline: 'Objetos con carácter',
-    type: 'Comercio electrónico', tags: ['React', 'Node.js', 'MongoDB'],
-    summary: 'Una tienda de objetos con un catálogo visual y un carrito fácil de usar.',
-    details: 'Concepto de tienda en línea centrado en el catálogo, el filtrado de productos y un flujo de compra que conserva el carrito entre visitas.',
-    repository: '', demo: '',
+    title: 'Te Estorbas', theme: 'ember', mark: 'R', headline: 'Rebobina y crea una copia',
+    type: 'Juego para navegador', tags: ['JavaScript', 'HTML', 'CSS'],
+    summary: 'Un juego de plataformas y puzles donde rebobinar crea una copia que repite tus movimientos.',
+    details: 'En cada nivel puedes dejar una copia para activar interruptores y abrirte paso hacia la salida. El juego incluye una campaña, retos semanales y controles táctiles.',
+    repository: 'https://github.com/JoaV2606/Te-Estorbas',
+    demo: 'https://joav2606.github.io/Te-Estorbas/',
   },
   {
-    title: 'Órbita', theme: 'violet', mark: 'O', headline: 'Todo en su órbita',
-    type: 'Panel de control', tags: ['React', 'Tailwind CSS', 'Chart.js'],
-    summary: 'Un panel para seguir actividad, objetivos e indicadores en un solo lugar.',
-    details: 'Concepto de panel con una vista general de métricas, comparaciones por periodo y estados legibles en pantallas pequeñas.',
-    repository: '', demo: '',
-  },
-  {
-    title: 'Marco Digital', theme: 'blue', mark: 'M', headline: 'Trabajo que habla',
-    type: 'Portafolio', tags: ['React', 'Vite', 'Framer Motion'],
-    summary: 'Un escaparate digital para presentar proyectos como estudios de caso.',
-    details: 'Concepto de portafolio para creativos, con una portada clara, proyectos visuales y transiciones que acompañan la lectura.',
-    repository: '', demo: '',
-  },
-  {
-    title: 'Ruta Verde', theme: 'green', mark: 'R', headline: 'Explora más cerca',
-    type: 'Guía interactiva', tags: ['React', 'Leaflet', 'CSS'],
-    summary: 'Una guía visual para explorar y guardar rutas al aire libre.',
-    details: 'Concepto de guía con fichas de rutas, filtros por dificultad y una selección de favoritos.',
-    repository: '', demo: '',
-  },
-  {
-    title: 'Pulso', theme: 'pink', mark: 'P', headline: 'Haz tiempo para ti',
-    type: 'Aplicación web', tags: ['React', 'Firebase', 'Tailwind CSS'],
-    summary: 'Una aplicación para organizar hábitos y revisar el progreso semanal.',
-    details: 'Concepto de aplicación con registro diario de hábitos y una vista semanal que ayuda a detectar patrones.',
-    repository: '', demo: '',
-  },
-  {
-    title: 'Atlas Café', theme: 'gold', mark: 'A', headline: 'De origen a taza',
-    type: 'Sitio de marca', tags: ['React', 'Vite', 'CSS'],
-    summary: 'Un sitio para descubrir cafés de origen y métodos de preparación.',
-    details: 'Concepto de sitio editorial con fichas de café, notas de cata y guías de preparación adaptadas al móvil.',
-    repository: '', demo: '',
+    title: 'Mi portafolio', theme: 'pink', mark: 'JV', headline: 'Joaquin Vera',
+    type: 'Sitio personal', tags: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'],
+    summary: 'Mi espacio para reunir proyectos, explorar animaciones y compartir lo que estoy construyendo.',
+    details: 'Una web adaptable donde practico la navegación con teclado, el diseño de tarjetas y las transiciones. La publico con GitHub Pages.',
+    repository: 'https://github.com/JoaV2606/portfolio',
+    demo: '',
   },
 ];
 
 export const services = [
-  { title: 'Desarrollo web', icon: CodeXml, color: '#ffd12a', summary: 'Sitios y aplicaciones con React, desde una página de presentación hasta interfaces con datos.', details: 'Componentes reutilizables, navegación clara y una estructura fácil de mantener a medida que el proyecto crece.' },
-  { title: 'Diseño de interfaces', icon: Palette, color: '#fc798a', summary: 'Prototipos y sistemas visuales que ayudan a entender y usar un producto.', details: 'Trabajo sobre flujos, jerarquía visual, estados de interfaz y componentes para que cada pantalla tenga un propósito claro.' },
-  { title: 'Diseño adaptable', icon: Smartphone, color: '#53d8df', summary: 'Experiencias que se adaptan a móviles, tabletas y escritorios.', details: 'Revisión de puntos de quiebre, navegación táctil, legibilidad y recorridos con teclado.' },
-  { title: 'Integración de APIs', icon: Server, color: '#59bce8', summary: 'Conexión de interfaces con servicios y fuentes de datos.', details: 'Integración de datos con estados de carga, mensajes de error comprensibles y manejo de respuestas vacías.' },
-  { title: 'Tiendas en línea', icon: ShoppingCart, color: '#ffc449', summary: 'Catálogos, fichas de producto y flujos de carrito pensados para comprar con facilidad.', details: 'Diseño y desarrollo de listados, búsqueda o filtros de productos, y acciones de compra que se entienden en cada paso.' },
-  { title: 'Optimización web', icon: ChartNoAxesCombined, color: '#a892ff', summary: 'Mejoras de carga, accesibilidad y rendimiento en páginas existentes.', details: 'Revisión del peso de imágenes y fuentes, la estructura semántica y la estabilidad visual durante la carga.' },
-];
-
-export const testimonials = [
-  { name: 'Ejemplo de diseño', initials: 'D', role: 'Comentario ilustrativo', theme: 'violet', quote: 'El prototipo nos permitió probar el recorrido antes de empezar el desarrollo.' },
-  { name: 'Ejemplo de desarrollo', initials: 'W', role: 'Comentario ilustrativo', theme: 'blue', quote: 'La navegación en el móvil quedó clara y pudimos actualizar el contenido con facilidad.' },
-  { name: 'Ejemplo de colaboración', initials: 'C', role: 'Comentario ilustrativo', theme: 'ember', quote: 'Los avances nos ayudaron a dar comentarios concretos en cada etapa del proyecto.' },
+  {
+    title: 'Interfaces web', icon: CodeXml, color: '#f1abc0',
+    summary: 'Construyo interfaces con componentes reutilizables y pruebo cómo se usan en distintas pantallas.',
+    details: 'En este portafolio usé React para las secciones, Tailwind CSS para los estilos y Framer Motion para el texto animado y los carruseles.',
+  },
+  {
+    title: 'Juegos para navegador', icon: Gamepad2, color: '#daa1e0',
+    summary: 'Exploro cómo una regla sencilla puede dar lugar a varios retos jugables.',
+    details: 'En Te Estorbas, la mecánica de rebobinar sirve para resolver puzles. Se puede jugar en el navegador con teclado o controles táctiles.',
+  },
+  {
+    title: 'Publicación web', icon: Rocket, color: '#f6baaa',
+    summary: 'Uso Git y GitHub para guardar cambios y publicar proyectos que cualquiera pueda probar.',
+    details: 'Este portafolio se compila con Vite y se publica en GitHub Pages. El código se puede consultar en el repositorio.',
+  },
 ];

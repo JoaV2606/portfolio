@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Copy, Github, Instagram, Linkedin, Mail, Phone, Quote, Star, Twitter } from 'lucide-react';
+import { ArrowUpRight, Copy, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
 import { Carousel, DetailDialog, Header, PointerGlow, SectionHeading } from './components';
-import { navigation, profile, projects, services, skills, testimonials } from './content';
-import portrait from './assets/realidad-virtual.webp';
+import { navigation, profile, projects, services, skills } from './content';
+import portrait from './assets/joaquin-vera.webp';
 
-const roles = ['React Developer', 'Diseño de interfaces', 'Desarrollo frontend'];
+const roles = [profile.role, 'Interfaces web', 'React y JavaScript'];
 
 function AnimatedRole() {
   const reduced = useReducedMotion();
@@ -34,7 +34,7 @@ function AnimatedRole() {
 
   return (
     <span className="hero-role">
-      <span className="sr-only">React Developer</span>
+      <span className="sr-only">{profile.role}</span>
       <span aria-hidden="true">{reduced ? roles[0] : roles[line.role].slice(0, line.length)}<span className="type-caret" /></span>
     </span>
   );
@@ -44,17 +44,31 @@ function Hero() {
   return (
     <section className="hero wrap" id="inicio" aria-labelledby="intro-title">
       <motion.div className="hero-art" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65 }}>
-        <img src={portrait} width="795" height="1060" alt="Persona con sudadera amarilla usando un visor de realidad virtual" fetchPriority="high" />
+        <img src={portrait} width="900" height="1200" alt={`Retrato de ${profile.name}`} fetchPriority="high" />
       </motion.div>
       <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}>
-        <p className="hero-greeting">¡Hola! Soy <strong>{profile.name}</strong></p>
-        <h1 id="intro-title">Desarrollo web creativo <AnimatedRole /></h1>
-        <p className="hero-description">Creo experiencias digitales con React y llevo ideas del primer boceto a interfaces listas para usar.</p>
+        <p className="hero-greeting">Hola, soy</p>
+        <h1 id="intro-title">{profile.name} <AnimatedRole /></h1>
+        <p className="hero-description">Construyo interfaces con React y experimento con juegos en JavaScript. Aquí comparto lo que voy creando y aprendiendo.</p>
         <div className="hero-actions">
-          <a className="button" href="#contacto">Contáctame</a>
-          <a className="button button-outline" href="#proyectos">Ver proyectos</a>
+          <a className="button" href="#proyectos">Ver proyectos</a>
+          <a className="button button-outline" href="#contacto">Contáctame</a>
         </div>
       </motion.div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="section about-section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div className="wrap about-layout">
+        <SectionHeading id="sobre-mi" eyebrow="Mi recorrido" title="Sobre" accent="mí" />
+        <div className="about-copy">
+          <p>Soy {profile.fullName}. Me interesa el desarrollo frontend y cómo el diseño y el código se combinan para crear interfaces que se entiendan al usarlas.</p>
+          <p>Aprendo construyendo. En este portafolio practico con React, y en Te Estorbas probé cómo convertir la idea de rebobinar en una mecánica de juego.</p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -87,7 +101,7 @@ function Skills() {
         {skills.map(({ items, label }, i) => (
           <div key={label} id={'skill-panel-' + i} role="tabpanel" tabIndex={0} aria-labelledby={'skill-tab-' + i} hidden={selected !== i}>
             {selected === i && (
-              <motion.ul className="skill-grid" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+              <motion.ul className="skill-grid" style={{ '--skill-columns': items.length }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
                 {items.map(({ name, icon: Icon, color }) => (
                   <li key={name} className="card skill-card">
                     <Icon aria-hidden="true" style={{ color }} />
@@ -124,7 +138,7 @@ function Work({ onSelect }) {
     <section className="section work-section" id="proyectos" aria-labelledby="proyectos-titulo">
       <div className="wrap">
         <SectionHeading id="proyectos" eyebrow="Mi portafolio" title="Proyectos" accent="destacados" />
-        <Carousel id="work" label="Proyectos destacados" items={projects} render={(project) => (
+        <Carousel id="work" label="Proyectos destacados" items={projects} maxColumns={Math.min(projects.length, 3)} render={(project) => (
           <article className="card project-card" key={project.title}>
             <ProjectArt project={project} />
             <div className="project-actions">
@@ -133,7 +147,7 @@ function Work({ onSelect }) {
               <button className="icon-button" type="button" onClick={() => onSelect(project)} aria-label={'Ver detalles de ' + project.title}><ArrowUpRight size={17} /></button>
             </div>
             <div className="project-copy">
-              <p className="project-type">{project.type} · Ejemplo</p>
+              <p className="project-type">{project.type}</p>
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
               <ul className="tags">{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
@@ -149,7 +163,7 @@ function Services({ onSelect }) {
   return (
     <section className="section services-section" id="servicios" aria-labelledby="servicios-titulo">
       <div className="wrap">
-        <SectionHeading id="servicios" eyebrow="Lo que hago" title="Mis" accent="servicios" description="Del primer boceto a una web que funciona en cualquier pantalla." />
+        <SectionHeading id="servicios" eyebrow="Lo que hago" title="Áreas que" accent="exploro" />
         <Carousel id="services" label="Servicios" items={services} render={({ icon: Icon, color, ...service }) => (
           <article className="card service-card" key={service.title}>
             <Icon className="service-icon" aria-hidden="true" style={{ color }} />
@@ -250,33 +264,13 @@ function Contact() {
   );
 }
 
-function Testimonials() {
-  return (
-    <section className="section testimonials-section" id="testimonios" aria-labelledby="testimonios-titulo">
-      <div className="wrap">
-        <SectionHeading id="testimonios" eyebrow="Testimonios" title="Comentarios de" accent="colaboración" />
-        <Carousel id="quotes" label="Ejemplos de testimonios" items={testimonials} maxColumns={2} render={(item) => (
-          <figure className="card quote-card" key={item.name}>
-            <Quote className="quote-mark" aria-hidden="true" />
-            <div className="stars" aria-label="5 de 5 estrellas">
-              {Array.from({ length: 5 }, (_, i) => <Star key={i} size={16} fill="currentColor" aria-hidden="true" />)}
-            </div>
-            <blockquote>«{item.quote}»</blockquote>
-            <figcaption><span className="quote-avatar" data-theme={item.theme} aria-hidden="true">{item.initials}</span><div><strong>{item.name}</strong><small>{item.role}</small></div></figcaption>
-          </figure>
-        )} />
-      </div>
-    </section>
-  );
-}
-
 function Footer() {
-  const social = [[profile.github, 'GitHub', Github], [profile.linkedin, 'LinkedIn', Linkedin], [profile.twitter, 'X', Twitter]];
+  const social = [[profile.github, 'GitHub', Github], [profile.instagram, 'Instagram', Instagram], [profile.linkedin, 'LinkedIn', Linkedin]];
   return (
     <footer className="footer">
       <div className="wrap">
         <div className="footer-main">
-          <div><a className="brand" href="#inicio">Portafolio<span>.</span></a><p>Desarrollo web creativo</p></div>
+          <div><a className="brand" href="#inicio">{profile.name}<span>.</span></a><p>{profile.role}</p></div>
           <nav aria-label="Navegación del pie de página">
             {navigation.map(([id, title]) => <a key={id} href={'#' + id}>{title}</a>)}
             <a href="#contacto">Contacto</a>
@@ -301,11 +295,11 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <About />
         <Skills />
         <Work onSelect={setDetail} />
         <Services onSelect={setDetail} />
         <Contact />
-        <Testimonials />
       </main>
       <Footer />
       <AnimatePresence>
