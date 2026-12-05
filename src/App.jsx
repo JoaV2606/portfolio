@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Copy, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
+import { Copy, Github, Instagram, Linkedin, Mail, Phone, Play } from 'lucide-react';
 import { Carousel, DetailDialog, Header, PointerGlow, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
 import portrait from './assets/joaquin-vera.webp';
@@ -42,19 +42,21 @@ function AnimatedRole() {
 
 function Hero() {
   return (
-    <section className="hero wrap" id="inicio" aria-labelledby="intro-title">
-      <motion.div className="hero-art" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65 }}>
-        <img src={portrait} width="900" height="1200" alt={`Retrato de ${profile.name}`} fetchPriority="high" />
-      </motion.div>
-      <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}>
-        <p className="hero-greeting">Hola, soy</p>
-        <h1 id="intro-title">{profile.name} <AnimatedRole /></h1>
-        <p className="hero-description">Construyo interfaces con React y experimento con juegos en JavaScript. Aquí comparto lo que voy creando y aprendiendo.</p>
-        <div className="hero-actions">
-          <a className="button" href="#proyectos">Ver proyectos</a>
-          <a className="button button-outline" href="#contacto">Contáctame</a>
-        </div>
-      </motion.div>
+    <section className="hero" id="inicio" aria-labelledby="intro-title">
+      <div className="hero-layout">
+        <motion.div className="hero-art" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.65 }}>
+          <img src={portrait} width="900" height="1200" alt={`Retrato de ${profile.name}`} fetchPriority="high" />
+        </motion.div>
+        <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}>
+          <p className="hero-greeting">Hola, soy</p>
+          <h1 id="intro-title">{profile.name} <AnimatedRole /></h1>
+          <p className="hero-description">Construyo interfaces con React y experimento con juegos en JavaScript. Aquí comparto lo que voy creando y aprendiendo.</p>
+          <div className="hero-actions">
+            <a className="button" href="#proyectos">Ver proyectos</a>
+            <a className="button button-outline" href="#contacto">Contáctame</a>
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -117,43 +119,37 @@ function Skills() {
   );
 }
 
-function ProjectArt({ project }) {
-  return (
-    <div className="project-art" data-theme={project.theme} aria-hidden="true">
-      <div className="art-browser">
-        <div className="art-chrome"><i /><i /><i /><span>{project.title}</span></div>
-        <div className="art-content">
-          <div><b>{project.headline}</b><i /><i /><em /></div>
-          <div className="art-orb"><strong>{project.mark}</strong></div>
-        </div>
-        <div className="art-mosaic"><i /><i /><i /></div>
-      </div>
-      <div className="art-phone"><i /><b>{project.mark}</b><i /><i /><i /></div>
-    </div>
-  );
-}
-
-function Work({ onSelect }) {
+function Work() {
   return (
     <section className="section work-section" id="proyectos" aria-labelledby="proyectos-titulo">
       <div className="wrap">
-        <SectionHeading id="proyectos" eyebrow="Mi portafolio" title="Proyectos" accent="destacados" />
-        <Carousel id="work" label="Proyectos destacados" items={projects} maxColumns={Math.min(projects.length, 3)} render={(project) => (
-          <article className="card project-card" key={project.title}>
-            <ProjectArt project={project} />
-            <div className="project-actions">
-              {project.repository && <a className="icon-button" href={project.repository} target="_blank" rel="noreferrer" aria-label={'Repositorio de ' + project.title}><Github size={17} /></a>}
-              {project.demo && <a className="icon-button" href={project.demo} target="_blank" rel="noreferrer" aria-label={'Sitio de ' + project.title}><ArrowUpRight size={17} /></a>}
-              <button className="icon-button" type="button" onClick={() => onSelect(project)} aria-label={'Ver detalles de ' + project.title}><ArrowUpRight size={17} /></button>
-            </div>
-            <div className="project-copy">
-              <p className="project-type">{project.type}</p>
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <ul className="tags">{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-            </div>
-          </article>
-        )} />
+        <SectionHeading id="proyectos" eyebrow="Lo que he creado" title="Proyectos" accent="destacados" />
+        <div className="project-list">
+          {projects.map((project) => (
+            <article className="card project-card" key={project.title}>
+              <div className="project-preview">
+                <img
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="project-copy">
+                <p className="project-type">{project.type}</p>
+                <h3>{project.title}</h3>
+                <p className="project-summary">{project.summary}</p>
+                <ul className="tags">{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+                <div className="project-actions">
+                  {project.demo && <a className="button" href={project.demo} target="_blank" rel="noopener noreferrer"><Play size={17} aria-hidden="true" />Jugar</a>}
+                  {project.repository && <a className="button button-outline" href={project.repository} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />Ver código</a>}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -297,7 +293,7 @@ export default function App() {
         <Hero />
         <About />
         <Skills />
-        <Work onSelect={setDetail} />
+        <Work />
         <Services onSelect={setDetail} />
         <Contact />
       </main>

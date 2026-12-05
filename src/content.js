@@ -1,3 +1,4 @@
+import teEstorbasScreenshot from './assets/te-estorbas.webp';
 import { CodeXml, Gamepad2, Rocket } from 'lucide-react';
 import {
   SiCss, SiFramer, SiGit, SiGithub, SiGithubpages, SiHtml5, SiJavascript,
@@ -53,20 +54,17 @@ export const skills = [
 
 export const projects = [
   {
-    title: 'Te Estorbas', theme: 'ember', mark: 'R', headline: 'Rebobina y crea una copia',
+    title: 'Te Estorbas',
+    image: {
+      src: teEstorbasScreenshot,
+      width: 1200,
+      height: 576,
+      alt: 'Partida de Te Estorbas con el personaje y su copia frente a plataformas e interruptores',
+    },
     type: 'Juego para navegador', tags: ['JavaScript', 'HTML', 'CSS'],
     summary: 'Un juego de plataformas y puzles donde rebobinar crea una copia que repite tus movimientos.',
-    details: 'En cada nivel puedes dejar una copia para activar interruptores y abrirte paso hacia la salida. El juego incluye una campaña, retos semanales y controles táctiles.',
     repository: 'https://github.com/JoaV2606/Te-Estorbas',
     demo: 'https://joav2606.github.io/Te-Estorbas/',
-  },
-  {
-    title: 'Mi portafolio', theme: 'wine', mark: 'JV', headline: 'Joaquin Vera',
-    type: 'Sitio personal', tags: ['React', 'Tailwind CSS', 'Framer Motion', 'Vite'],
-    summary: 'Mi espacio para reunir proyectos, explorar animaciones y compartir lo que estoy construyendo.',
-    details: 'Una web adaptable donde practico la navegación con teclado, el diseño de tarjetas y las transiciones. La publico con GitHub Pages.',
-    repository: 'https://github.com/JoaV2606/portfolio',
-    demo: '',
   },
 ];
 

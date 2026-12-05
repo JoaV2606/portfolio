@@ -218,11 +218,9 @@ export function DetailDialog({ detail, onClose }) {
         <button autoFocus className="icon-button dialog-close" type="button" onClick={() => dialog.current.close()} aria-label="Cerrar detalles">
           <X size={20} />
         </button>
-        {detail.type && <p className="eyebrow">{detail.type}</p>}
         <h2 id="detail-title">{detail.title}</h2>
         <p>{detail.details}</p>
-        {detail.tags && <ul className="tags">{detail.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
-        {!detail.type && <a href="#contacto" className="button" onClick={() => dialog.current.close()}>Hablemos</a>}
+        <a href="#contacto" className="button" onClick={() => dialog.current.close()}>Hablemos</a>
       </div>
     </dialog>
   );
