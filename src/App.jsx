@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useAnimate, useReducedMotion, useSpring } from 'framer-motion';
-import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone, Play, Rewind } from 'lucide-react';
-import { Carousel, DetailDialog, Header, SectionHeading } from './components';
+import { AnimatePresence, motion, useReducedMotion, useSpring } from 'framer-motion';
+import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone, Play } from 'lucide-react';
+import { Carousel, DetailDialog, Header, Reveal, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
 import portrait from './assets/joaquin-vera-900.jpg';
 import portraitSmall from './assets/joaquin-vera-432.jpg?inline';
@@ -72,10 +72,10 @@ function About() {
     <section className="section about-section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
       <div className="wrap about-layout">
         <SectionHeading id="sobre-mi" eyebrow="Mi recorrido" title="Sobre" accent="mí" />
-        <div className="about-copy">
+        <Reveal className="about-copy" delay={0.08}>
           <p>Soy {profile.fullName}. Me interesa el desarrollo frontend y cómo el diseño y el código se combinan para crear interfaces que se entiendan al usarlas.</p>
           <p>Aprendo construyendo. En este portafolio practico con React, y en Te Estorbas probé cómo convertir la idea de rebobinar en una mecánica de juego.</p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -109,62 +109,19 @@ function Skills() {
         {skills.map(({ items, label }, i) => (
           <div key={label} id={'skill-panel-' + i} role="tabpanel" tabIndex={0} aria-labelledby={'skill-tab-' + i} hidden={selected !== i}>
             {selected === i && (
-              <motion.ul className="skill-grid" style={{ '--skill-columns': items.length }} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-                {items.map(({ name, icon: Icon, color }) => (
-                  <li key={name} className="card skill-card">
+              <ul className="skill-grid" style={{ '--skill-columns': items.length }}>
+                {items.map(({ name, icon: Icon, color }, index) => (
+                  <Reveal as="li" key={name} className="card skill-card" delay={index * 0.065}>
                     <Icon aria-hidden="true" style={{ color }} />
                     <span>{name}</span>
-                  </li>
+                  </Reveal>
                 ))}
-              </motion.ul>
+              </ul>
             )}
           </div>
         ))}
       </div>
     </section>
-  );
-}
-
-function ProjectPreview({ image, rewindPreview }) {
-  const [scope, animate] = useAnimate();
-  const animation = useRef(null);
-  const reducedMotion = useReducedMotion();
-
-  function rewind() {
-    animation.current?.stop();
-    animation.current = animate([
-      ['img', { x: [0, 7, -5, 3, 0], scale: [1, 1.045, 1.04, 1.02, 1] }, { duration: 0.58 }],
-      ['.project-scan', { y: ['100%', '-100%'], opacity: [0, 0.62, 0.45, 0] }, { at: '<', duration: 0.58, ease: 'linear' }],
-    ]);
-  }
-
-  return (
-    <div className="project-preview" ref={scope}>
-      <div className="project-screen">
-        <img
-          src={image.src}
-          srcSet={image.srcSet}
-          sizes="(max-width: 47rem) 87vw, (max-width: 80rem) 50vw, 40rem"
-          alt={image.alt}
-          width={image.width}
-          height={image.height}
-          loading="lazy"
-          decoding="async"
-          onError={showImageFallback}
-        />
-        {rewindPreview && <span className="project-scan" aria-hidden="true" />}
-      </div>
-      {rewindPreview && (
-        <div className="project-transport">
-          <span>Vista del juego</span>
-          {!reducedMotion && (
-            <button className="rewind-button" type="button" onClick={rewind}>
-              <Rewind size={16} aria-hidden="true" /> Rebobinar vista
-            </button>
-          )}
-        </div>
-      )}
-    </div>
   );
 }
 
@@ -174,10 +131,22 @@ function Work() {
       <div className="wrap">
         <SectionHeading id="proyectos" eyebrow="Lo que he creado" title="Proyectos" accent="destacados" />
         <div className="project-list">
-          {projects.map((project) => (
+          {projects.map(({ image, ...project }) => (
             <article className="card project-card" key={project.title}>
-              <ProjectPreview image={project.image} rewindPreview={project.rewindPreview} />
-              <div className="project-copy">
+              <Reveal as="figure" className="project-preview">
+                <img
+                  src={image.src}
+                  srcSet={image.srcSet}
+                  sizes="(max-width: 47rem) 87vw, (max-width: 80rem) 50vw, 40rem"
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                  onError={showImageFallback}
+                />
+              </Reveal>
+              <Reveal className="project-copy" delay={0.08}>
                 <p className="project-type">{project.type}</p>
                 <h3>{project.title}</h3>
                 <p className="project-summary">{project.summary}</p>
@@ -186,7 +155,7 @@ function Work() {
                   {project.demo && <a className="button" href={project.demo} target="_blank" rel="noopener noreferrer"><Play size={17} aria-hidden="true" />Jugar</a>}
                   {project.repository && <a className="button button-outline" href={project.repository} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />Ver código</a>}
                 </div>
-              </div>
+              </Reveal>
             </article>
           ))}
         </div>
@@ -200,13 +169,13 @@ function Services({ onSelect }) {
     <section className="section services-section" id="servicios" aria-labelledby="servicios-titulo">
       <div className="wrap">
         <SectionHeading id="servicios" eyebrow="Lo que hago" title="Áreas que" accent="exploro" />
-        <Carousel id="services" label="Servicios" items={services} render={({ icon: Icon, color, ...service }) => (
-          <article className="card service-card" key={service.title}>
+        <Carousel id="services" label="Servicios" items={services} render={({ icon: Icon, color, ...service }, index) => (
+          <Reveal as="article" className="card service-card" key={service.title} delay={index * 0.075}>
             <Icon className="service-icon" aria-hidden="true" style={{ color }} />
             <h3>{service.title}</h3>
             <p>{service.summary}</p>
             <button type="button" className="text-button" onClick={() => onSelect(service)} aria-label={'Más sobre ' + service.title}>Más información</button>
-          </article>
+          </Reveal>
         )} />
       </div>
     </section>
@@ -256,7 +225,7 @@ function Contact() {
       <div className="wrap contact-wrap">
         <SectionHeading id="contacto" eyebrow="Hablemos" title="Ponte en" accent="contacto" />
         <div className="contact-grid">
-          <div className="contact-info">
+          <Reveal className="contact-info">
             <dl className="contact-info">
               {contactInfo.map(({ label, value, icon: Icon, href }) => (
                 <div className="card contact-row" key={label}>
@@ -277,8 +246,8 @@ function Contact() {
                 ))}
               </nav>
             )}
-          </div>
-          <form className="card contact-form" onSubmit={submit}>
+          </Reveal>
+          <Reveal as="form" className="card contact-form" delay={0.08} onSubmit={submit}>
             <label>Tu nombre<input name="name" placeholder="Nombre" maxLength={100} autoComplete="name" required /></label>
             <label>Tu correo<input name="email" type="email" placeholder="correo@ejemplo.com" maxLength={150} autoComplete="email" required /></label>
             <label>Tu mensaje<textarea name="message" placeholder="Cuéntame sobre tu proyecto" rows={4} maxLength={1500} required /></label>
@@ -293,7 +262,7 @@ function Contact() {
                 </div>
               </div>
             )}
-          </form>
+          </Reveal>
         </div>
       </div>
     </section>

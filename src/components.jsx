@@ -42,20 +42,29 @@ export function Header() {
   );
 }
 
+export function Reveal({ as = 'div', className, delay = 0, ...props }) {
+  const reducedMotion = useReducedMotion();
+  const Element = motion[as];
+  return (
+    <Element
+      {...props}
+      className={'reveal ' + className}
+      initial={reducedMotion ? false : { opacity: 0.28, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: reducedMotion ? 0 : 0.54, delay: reducedMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+    />
+  );
+}
+
 export function SectionHeading({ id, eyebrow, title, accent, description }) {
   return (
-    <motion.div
-      className="section-heading"
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
-    >
+    <Reveal className="section-heading">
       <p className="eyebrow">{eyebrow}</p>
       <h2 id={id + '-titulo'}>{title} <span>{accent}</span></h2>
       <div className="heading-rule" aria-hidden="true" />
       {description && <p className="section-description">{description}</p>}
-    </motion.div>
+    </Reveal>
   );
 }
 
@@ -118,7 +127,7 @@ export function Carousel({ id, label, items, maxColumns = 3, render }) {
             initial="enter"
             animate="show"
             exit="exit"
-            transition={{ duration: 0.18, ease: 'easeOut' }}
+            transition={{ duration: reducedMotion ? 0 : 0.18, ease: 'easeOut' }}
             onPanEnd={(_event, info) => {
               if (Math.abs(info.offset.x) > 55 && Math.abs(info.offset.x) > Math.abs(info.offset.y)) {
                 select(page + (info.offset.x < 0 ? 1 : -1));
