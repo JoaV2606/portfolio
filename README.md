@@ -1,6 +1,8 @@
 # Portafolio de Joaquin Vera
 
-Recreación local del [tutorial de OualiCode](https://www.youtube.com/watch?v=lSdEulO_Csc) con React, Vite, Tailwind CSS y Framer Motion. La interfaz presenta los proyectos de Joaquin Vera y usa una paleta vino y terracota con un retrato personal.
+Soy Joaquin Vera, desarrollador frontend. En este portafolio comparto las interfaces web y los juegos para navegador que voy creando. Uno de mis proyectos es **Te Estorbas**, un juego de plataformas y puzles en el que rebobinar crea una copia que repite tus movimientos.
+
+El sitio combina mi retrato, una paleta vino y terracota y animaciones interactivas. Está construido con React, Vite, Tailwind CSS y Framer Motion.
 
 ## Ejecutar
 
