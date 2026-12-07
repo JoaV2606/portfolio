@@ -1,6 +1,8 @@
+import margenScreenshot from './assets/margen-1200.webp';
+import margenScreenshotSmall from './assets/margen-512.webp?inline';
 import teEstorbasScreenshot from './assets/te-estorbas-1200.jpg';
 import teEstorbasScreenshotSmall from './assets/te-estorbas-512.jpg?inline';
-import { CodeXml, Gamepad2, Rocket } from 'lucide-react';
+import { CodeXml, ExternalLink, Gamepad2, Play, Rocket } from 'lucide-react';
 import {
   SiCss, SiFramer, SiGit, SiGithub, SiGithubpages, SiHtml5, SiJavascript,
   SiReact, SiTailwindcss, SiVite,
@@ -55,6 +57,20 @@ export const skills = [
 
 export const projects = [
   {
+    title: 'Margen',
+    image: {
+      src: margenScreenshotSmall,
+      srcSet: `${margenScreenshotSmall} 512w, ${margenScreenshot} 1200w`,
+      width: 1200,
+      height: 620,
+      alt: 'Panel de inicio de Margen con la barra lateral de páginas y las tarjetas de favoritos',
+    },
+    type: 'Aplicación web', tags: ['JavaScript', 'IndexedDB', 'SQLite'],
+    summary: 'Un espacio de trabajo para escribir notas por bloques, organizar páginas y subpáginas, y llevar el seguimiento de tus tareas.',
+    repository: 'https://github.com/JoaV2606/Margen',
+    demo: { url: 'https://joav2606.github.io/Margen/', label: 'Ver demo', icon: ExternalLink },
+  },
+  {
     title: 'Te Estorbas',
     image: {
       src: teEstorbasScreenshotSmall,
@@ -66,7 +82,7 @@ export const projects = [
     type: 'Juego para navegador', tags: ['JavaScript', 'HTML', 'CSS'],
     summary: 'Un juego de plataformas y puzles donde rebobinar crea una copia que repite tus movimientos.',
     repository: 'https://github.com/JoaV2606/Te-Estorbas',
-    demo: 'https://joav2606.github.io/Te-Estorbas/',
+    demo: { url: 'https://joav2606.github.io/Te-Estorbas/', label: 'Jugar', icon: Play },
   },
 ];
 

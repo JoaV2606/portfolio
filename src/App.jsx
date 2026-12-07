@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useSpring } from 'framer-motion';
-import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone, Play } from 'lucide-react';
+import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
 import { Carousel, DetailDialog, Header, Reveal, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
 import portrait from './assets/joaquin-vera-900.jpg';
@@ -189,7 +189,7 @@ function Work() {
       <div className="wrap">
         <SectionHeading id="proyectos" eyebrow="Lo que he creado" title="Proyectos" accent="destacados" />
         <div className="project-list">
-          {projects.map(({ image, ...project }) => (
+          {projects.map(({ image, demo, ...project }) => (
             <article className="card project-card" key={project.title}>
               <Reveal as="figure" className="project-preview">
                 <img
@@ -210,7 +210,11 @@ function Work() {
                 <p className="project-summary">{project.summary}</p>
                 <ul className="tags">{project.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
                 <div className="project-actions">
-                  {project.demo && <a className="button" href={project.demo} target="_blank" rel="noopener noreferrer"><Play size={17} aria-hidden="true" />Jugar</a>}
+                  {demo && (
+                    <a className="button" href={demo.url} target="_blank" rel="noopener noreferrer">
+                      <demo.icon size={17} aria-hidden="true" />{demo.label}
+                    </a>
+                  )}
                   {project.repository && <a className="button button-outline" href={project.repository} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />Ver código</a>}
                 </div>
               </Reveal>
