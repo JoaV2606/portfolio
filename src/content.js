@@ -56,6 +56,7 @@ export const skills = [
 export const projects = [
   {
     title: 'Te Estorbas',
+    rewindPreview: true,
     image: {
       src: teEstorbasScreenshotSmall,
       srcSet: `${teEstorbasScreenshotSmall} 512w, ${teEstorbasScreenshot} 1200w`,

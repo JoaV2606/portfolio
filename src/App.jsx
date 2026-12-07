@@ -1,55 +1,36 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Copy, Github, Instagram, Linkedin, Mail, Phone, Play } from 'lucide-react';
-import { Carousel, DetailDialog, Header, PointerGlow, SectionHeading } from './components';
+import { useRef, useState } from 'react';
+import { AnimatePresence, motion, useAnimate, useReducedMotion, useSpring } from 'framer-motion';
+import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone, Play, Rewind } from 'lucide-react';
+import { Carousel, DetailDialog, Header, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
 import portrait from './assets/joaquin-vera-900.jpg';
 import portraitSmall from './assets/joaquin-vera-432.jpg?inline';
-
-const roles = [profile.role, 'Interfaces web', 'React y JavaScript'];
-
-function AnimatedRole() {
-  const reduced = useReducedMotion();
-  const [line, setLine] = useState({ role: 0, length: roles[0].length, deleting: false });
-
-  useEffect(() => {
-    if (reduced) return;
-    const { role, length, deleting } = line;
-    let next;
-    let delay;
-
-    if (!deleting && length === roles[role].length) {
-      next = { ...line, deleting: true };
-      delay = 2450;
-    } else if (deleting && length === 0) {
-      next = { role: (role + 1) % roles.length, length: 0, deleting: false };
-      delay = 240;
-    } else {
-      next = { ...line, length: length + (deleting ? -1 : 1) };
-      delay = deleting ? 35 : 65;
-    }
-
-    const timer = setTimeout(() => setLine(next), delay);
-    return () => clearTimeout(timer);
-  }, [line, reduced]);
-
-  return (
-    <span className="hero-role">
-      <span className="sr-only">{profile.role}</span>
-      <span aria-hidden="true">{reduced ? roles[0] : roles[line.role].slice(0, line.length)}<span className="type-caret" /></span>
-    </span>
-  );
-}
 
 function showImageFallback({ currentTarget }) {
   currentTarget.removeAttribute('srcset');
 }
 
-function Hero() {
+function Portrait() {
+  const reducedMotion = useReducedMotion();
+  const rotateX = useSpring(0, { stiffness: 160, damping: 23 });
+  const rotateY = useSpring(0, { stiffness: 160, damping: 23 });
+
+  function followPointer(event) {
+    if (reducedMotion || event.pointerType !== 'mouse') return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    rotateX.set((0.5 - (event.clientY - top) / height) * 8);
+    rotateY.set(((event.clientX - left) / width - 0.5) * 10);
+  }
+
+  function resetTilt() {
+    rotateX.set(0);
+    rotateY.set(0);
+  }
+
   return (
-    <section className="hero" id="inicio" aria-labelledby="intro-title">
-      <div className="hero-layout">
-        <div className="hero-art">
+    <div className="hero-art" onPointerMove={followPointer} onPointerLeave={resetTilt}>
+      <motion.div className="portrait-frame" style={{ rotateX, rotateY }}>
+        <div className="portrait-window">
           <img
             src={portraitSmall}
             srcSet={`${portraitSmall} 432w, ${portrait} 900w`}
@@ -61,15 +42,26 @@ function Hero() {
             onError={showImageFallback}
           />
         </div>
-        <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}>
+      </motion.div>
+    </div>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="inicio" aria-labelledby="intro-title">
+      <div className="hero-layout">
+        <Portrait />
+        <div className="hero-copy">
           <p className="hero-greeting">Hola, soy</p>
-          <h1 id="intro-title">{profile.name} <AnimatedRole /></h1>
+          <h1 id="intro-title">{profile.name}</h1>
+          <p className="hero-role">{profile.role}</p>
           <p className="hero-description">Construyo interfaces con React y experimento con juegos en JavaScript. Aquí comparto lo que voy creando y aprendiendo.</p>
           <div className="hero-actions">
-            <a className="button" href="#proyectos">Ver proyectos</a>
+            <a className="button hero-project-link" href="#proyectos">Ver proyectos <ArrowDownRight size={18} aria-hidden="true" /></a>
             <a className="button button-outline" href="#contacto">Contáctame</a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -133,6 +125,49 @@ function Skills() {
   );
 }
 
+function ProjectPreview({ image, rewindPreview }) {
+  const [scope, animate] = useAnimate();
+  const animation = useRef(null);
+  const reducedMotion = useReducedMotion();
+
+  function rewind() {
+    animation.current?.stop();
+    animation.current = animate([
+      ['img', { x: [0, 7, -5, 3, 0], scale: [1, 1.045, 1.04, 1.02, 1] }, { duration: 0.58 }],
+      ['.project-scan', { y: ['100%', '-100%'], opacity: [0, 0.62, 0.45, 0] }, { at: '<', duration: 0.58, ease: 'linear' }],
+    ]);
+  }
+
+  return (
+    <div className="project-preview" ref={scope}>
+      <div className="project-screen">
+        <img
+          src={image.src}
+          srcSet={image.srcSet}
+          sizes="(max-width: 47rem) 87vw, (max-width: 80rem) 50vw, 40rem"
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+          onError={showImageFallback}
+        />
+        {rewindPreview && <span className="project-scan" aria-hidden="true" />}
+      </div>
+      {rewindPreview && (
+        <div className="project-transport">
+          <span>Vista del juego</span>
+          {!reducedMotion && (
+            <button className="rewind-button" type="button" onClick={rewind}>
+              <Rewind size={16} aria-hidden="true" /> Rebobinar vista
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Work() {
   return (
     <section className="section work-section" id="proyectos" aria-labelledby="proyectos-titulo">
@@ -141,19 +176,7 @@ function Work() {
         <div className="project-list">
           {projects.map((project) => (
             <article className="card project-card" key={project.title}>
-              <div className="project-preview">
-                <img
-                  src={project.image.src}
-                  srcSet={project.image.srcSet}
-                  sizes="(max-width: 47rem) 87vw, (max-width: 80rem) 50vw, 40rem"
-                  alt={project.image.alt}
-                  width={project.image.width}
-                  height={project.image.height}
-                  fetchPriority="low"
-                  decoding="async"
-                  onError={showImageFallback}
-                />
-              </div>
+              <ProjectPreview image={project.image} rewindPreview={project.rewindPreview} />
               <div className="project-copy">
                 <p className="project-type">{project.type}</p>
                 <h3>{project.title}</h3>
@@ -304,7 +327,6 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#inicio">Saltar al contenido</a>
-      <PointerGlow />
       <Header />
       <main>
         <Hero />

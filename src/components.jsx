@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
 import { navigation, profile } from './content';
 
@@ -39,47 +39,6 @@ export function Header() {
         <a className="button" href="#contacto" onClick={() => setOpen(false)}>Contacto</a>
       </nav>
     </header>
-  );
-}
-
-export function PointerGlow() {
-  const reducedMotion = useReducedMotion();
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const opacity = useMotionValue(0);
-  const scale = useMotionValue(1);
-  const trailX = useSpring(x, { stiffness: 270, damping: 29, mass: 0.35 });
-  const trailY = useSpring(y, { stiffness: 270, damping: 29, mass: 0.35 });
-  const ringScale = useSpring(scale, { stiffness: 350, damping: 24 });
-
-  useEffect(() => {
-    if (reducedMotion) return;
-    const mouse = matchMedia('(hover: hover) and (pointer: fine)');
-    function follow(event) {
-      if (!mouse.matches || event.pointerType !== 'mouse') return;
-      x.set(event.clientX);
-      y.set(event.clientY);
-      opacity.set(1);
-      scale.set(event.target.closest('a, button, input, textarea') ? 1.45 : 1);
-    }
-    function hide() {
-      opacity.set(0);
-    }
-
-    window.addEventListener('pointermove', follow, { passive: true });
-    document.documentElement.addEventListener('pointerleave', hide);
-    window.addEventListener('blur', hide);
-    return () => {
-      window.removeEventListener('pointermove', follow);
-      document.documentElement.removeEventListener('pointerleave', hide);
-      window.removeEventListener('blur', hide);
-    };
-  }, [reducedMotion, x, y, opacity, scale]);
-
-  return (
-    <motion.div className="pointer-glow" style={{ x: trailX, y: trailY, opacity }} aria-hidden="true">
-      <motion.span style={{ scale: ringScale }} />
-    </motion.div>
   );
 }
 
