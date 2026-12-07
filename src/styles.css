@@ -148,6 +148,9 @@ p { line-height: 1.62; }
   margin-top: .95rem;
 }
 .hero-role::before { content: ''; width: 1.65rem; height: 1px; background: currentColor; flex: none; }
+.hero-role-words { display: grid; min-width: 0; }
+.hero-role-words > span { grid-area: 1 / 1; }
+.hero-role-measure { visibility: hidden; }
 .hero-description { font-size: 1.06rem; max-width: 29rem; color: var(--muted); margin: 1.35rem 0 1.6rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .hero-project-link svg { transition: transform .25s; }
@@ -161,6 +164,16 @@ p { line-height: 1.62; }
   .hero-role { animation-delay: .24s; }
   .hero-description { animation-delay: .31s; }
   .hero-actions { animation-delay: .38s; }
+  .hero-role-words > span::after {
+    content: '';
+    display: inline-block;
+    width: 2px;
+    height: .88em;
+    margin-left: .2em;
+    vertical-align: -.09em;
+    background: currentColor;
+  }
+  .hero-role-typed::after { animation: caret-blink .85s step-end infinite; }
 }
 
 @keyframes portrait-in {
@@ -169,6 +182,10 @@ p { line-height: 1.62; }
 
 @keyframes hero-in {
   from { opacity: 0; transform: translateY(14px); }
+}
+
+@keyframes caret-blink {
+  50% { opacity: 0; }
 }
 
 .section { position: relative; isolation: isolate; min-height: 75svh; display: grid; align-items: center; padding-block: clamp(5rem, 8vw, 8rem); scroll-margin-top: 2.5rem; }
@@ -320,6 +337,8 @@ p { line-height: 1.62; }
 @media (max-width: 23rem) {
   .button { padding-inline: .95rem; }
   .skill-tabs button { padding-inline: .72rem; }
+  .hero-role { gap: .45rem; }
+  .hero-role::before, .hero-role::after { width: 1rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

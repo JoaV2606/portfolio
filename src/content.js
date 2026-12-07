@@ -20,8 +20,8 @@ export const profile = {
 export const navigation = [
   ['inicio', 'Inicio'],
   ['sobre-mi', 'Sobre mí'],
-  ['habilidades', 'Habilidades'],
   ['proyectos', 'Proyectos'],
+  ['habilidades', 'Habilidades'],
   ['servicios', 'Lo que hago'],
 ];
 

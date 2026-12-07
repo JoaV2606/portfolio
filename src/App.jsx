@@ -1,10 +1,68 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone, Play } from 'lucide-react';
 import { Carousel, DetailDialog, Header, Reveal, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
 import portrait from './assets/joaquin-vera-900.jpg';
 import portraitSmall from './assets/joaquin-vera-432.jpg?inline';
+
+const heroRoles = [profile.role, 'Interfaces web', 'React y JavaScript'];
+const roleHold = 1850;
+
+function AnimatedRole() {
+  const [text, setText] = useState(profile.role);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer;
+    let index = 0;
+    let length = profile.role.length;
+    let deleting = true;
+
+    function step() {
+      const phrase = heroRoles[index];
+      length += deleting ? -1 : 1;
+      setText(phrase.slice(0, length));
+
+      if (length === 0) {
+        index = (index + 1) % heroRoles.length;
+        deleting = false;
+        timer = setTimeout(step, 180);
+      } else if (length === phrase.length) {
+        deleting = true;
+        timer = setTimeout(step, roleHold);
+      } else {
+        timer = setTimeout(step, deleting ? 30 : 55);
+      }
+    }
+
+    function reset() {
+      clearTimeout(timer);
+      index = 0;
+      length = profile.role.length;
+      deleting = true;
+      setText(profile.role);
+      if (!reducedMotion.matches) timer = setTimeout(step, roleHold);
+    }
+
+    reset();
+    reducedMotion.addEventListener('change', reset);
+    return () => {
+      clearTimeout(timer);
+      reducedMotion.removeEventListener('change', reset);
+    };
+  }, []);
+
+  return (
+    <p className="hero-role">
+      <span className="sr-only">{profile.role}</span>
+      <span className="hero-role-words" aria-hidden="true">
+        <span className="hero-role-measure">{profile.role}</span>
+        <span className="hero-role-typed">{text}</span>
+      </span>
+    </p>
+  );
+}
 
 function showImageFallback({ currentTarget }) {
   currentTarget.removeAttribute('srcset');
@@ -55,7 +113,7 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-greeting">Hola, soy</p>
           <h1 id="intro-title">{profile.name}</h1>
-          <p className="hero-role">{profile.role}</p>
+          <AnimatedRole />
           <p className="hero-description">Construyo interfaces con React y experimento con juegos en JavaScript. Aquí comparto lo que voy creando y aprendiendo.</p>
           <div className="hero-actions">
             <a className="button hero-project-link" href="#proyectos">Ver proyectos <ArrowDownRight size={18} aria-hidden="true" /></a>
@@ -300,8 +358,8 @@ export default function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
         <Work />
+        <Skills />
         <Services onSelect={setDetail} />
         <Contact />
       </main>
