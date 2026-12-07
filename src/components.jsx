@@ -49,10 +49,10 @@ export function Reveal({ as = 'div', className, delay = 0, ...props }) {
     <Element
       {...props}
       className={'reveal ' + className}
-      initial={reducedMotion ? false : { opacity: 0.28, y: 18 }}
+      initial={reducedMotion ? false : { opacity: 0.52, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: reducedMotion ? 0 : 0.54, delay: reducedMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: reducedMotion ? 0 : 0.62, delay: reducedMotion ? 0 : delay, ease: [0.33, 1, 0.68, 1] }}
     />
   );
 }
