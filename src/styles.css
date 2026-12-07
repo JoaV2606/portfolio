@@ -248,15 +248,32 @@ p { line-height: 1.62; }
 .carousel-arrow:hover { color: var(--color-accent); background: #ffffff09; }
 .carousel-dot span { display: block; width: .45rem; height: .45rem; background: #9c7969; border-radius: .5rem; transition: width .2s, background .2s; }
 .carousel-dot[aria-current] span { width: 1.45rem; background: var(--color-accent); box-shadow: 0 0 10px #ba684840; }
-.project-list { display: grid; gap: 1.4rem; }
-.project-card {
+.project-list {
+  --project-gap: clamp(.85rem, 2vw, 1.4rem);
   display: grid;
-  grid-template-columns: minmax(0, 1.38fr) minmax(17rem, 1fr);
-  gap: clamp(1.25rem, 4vw, 3.5rem);
-  align-items: center;
-  padding: clamp(.85rem, 2.7vw, 2rem);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--project-gap)) / 2);
+  gap: var(--project-gap);
+  padding: .35rem;
+  margin: -.35rem;
+  overflow-x: auto;
+  scroll-padding-inline: .35rem;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-line) transparent;
+}
+.project-list:focus-visible { outline-offset: 2px; }
+.project-carousel-controls { justify-content: flex-end; gap: .4rem; }
+.project-carousel-controls .carousel-arrow { border: 1px solid var(--line); }
+.project-carousel-controls .carousel-arrow[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; color: var(--muted); }
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.8rem, 1.6vw, 1.15rem);
+  padding: clamp(.75rem, 1.65vw, 1.2rem);
   background: linear-gradient(136deg, #44201f, #261416 58%);
-  box-shadow: 0 24px 64px #11060880;
+  scroll-snap-align: start;
   transition: border-color .25s;
 }
 .project-preview {
@@ -266,14 +283,14 @@ p { line-height: 1.62; }
   border-radius: .75rem;
   background: #1c1012;
 }
-.project-preview img { display: block; width: 100%; height: auto; border: 1px solid #c1826559; border-radius: .35rem; background: #171212; }
-.project-copy { display: flex; flex-direction: column; min-width: 0; align-items: flex-start; gap: .6rem; }
-.project-card h3 { font-size: clamp(1.8rem, 3.5vw, 3.15rem); letter-spacing: -.045em; line-height: 1.06; }
+.project-preview img { display: block; width: 100%; height: auto; aspect-ratio: 2.12; max-height: 14rem; object-fit: contain; border: 1px solid #c1826559; border-radius: .35rem; background: #171212; }
+.project-copy { display: flex; flex: 1; flex-direction: column; min-width: 0; align-items: flex-start; gap: .5rem; }
+.project-card h3 { font-size: clamp(1.55rem, 2.5vw, 2.2rem); letter-spacing: -.045em; line-height: 1.06; }
 .project-summary, .service-card p { color: var(--muted); font-size: 1rem; }
 .project-type { color: #e6ad91; font-weight: 500; font-size: .86rem; }
 .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: .15rem 0 .2rem; }
 .tags li { padding: .26rem .55rem; border-radius: 3rem; background: #ffffff0b; color: #ead4c7; font-size: .8rem; white-space: nowrap; }
-.project-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .4rem; }
+.project-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: auto; padding-top: .3rem; }
 .project-card:hover, .project-card:focus-within, .service-card:hover, .service-card:focus-within { border-color: var(--accent-line); }
 .icon-button { display: grid; place-items: center; width: 2.55rem; height: 2.55rem; border-radius: 50%; border: 1px solid #ffffff29; background: #331b19ed; color: #fff0e4; transition: background .2s, color .2s; }
 .icon-button:hover { background: var(--color-accent); color: #301614; }
@@ -334,8 +351,7 @@ p { line-height: 1.62; }
   .hero::before { --grid-mask: radial-gradient(ellipse 58% 37% at 50% 31%, black, transparent); }
   .hero-layout { grid-template-columns: 1fr; justify-items: center; align-content: center; text-align: center; padding-block: 7rem 4.25rem; gap: 2.4rem; }
   .hero-art { width: min(70%, 17.75rem); justify-self: center; }
-  .project-card { grid-template-columns: 1fr; }
-  .project-copy { padding: .25rem .2rem .35rem; }
+  .project-list { grid-auto-columns: 100%; }
   .hero-description { margin-inline: auto; }
   .hero-role { justify-content: center; }
   .hero-role::after { content: ''; width: 1.65rem; height: 1px; background: currentColor; flex: none; }
@@ -376,7 +392,7 @@ p { line-height: 1.62; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html, .project-list { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .portrait-frame, .hero-project-link svg, .reveal { transform: none !important; }
   .reveal { opacity: 1 !important; }

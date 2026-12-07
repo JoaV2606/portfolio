@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Children, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
 import { navigation, profile } from './content';
@@ -65,6 +65,73 @@ export function SectionHeading({ id, eyebrow, title, accent, description }) {
       <div className="heading-rule" aria-hidden="true" />
       {description && <p className="section-description">{description}</p>}
     </Reveal>
+  );
+}
+
+export function ProjectCarousel({ children }) {
+  const trackRef = useRef(null);
+  const count = Children.count(children);
+  const [{ previous, next }, setEdges] = useState({ previous: false, next: false });
+  const scrollable = previous || next;
+
+  useEffect(() => {
+    const track = trackRef.current;
+
+    function updateEdges() {
+      const previous = track.scrollLeft > 1;
+      const next = track.scrollWidth - track.clientWidth - track.scrollLeft > 1;
+      setEdges((current) => current.previous === previous && current.next === next ? current : { previous, next });
+    }
+
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(track);
+    track.addEventListener('scroll', updateEdges, { passive: true });
+    updateEdges();
+
+    return () => {
+      observer.disconnect();
+      track.removeEventListener('scroll', updateEdges);
+    };
+  }, [count]);
+
+  function move(direction) {
+    if (!(direction < 0 ? previous : next)) return;
+    const track = trackRef.current;
+    const [first, second] = track.children;
+    track.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+  }
+
+  function onTrackKeyDown(event) {
+    if (event.target !== event.currentTarget || !scrollable) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+
+  return (
+    <>
+      <div
+        className="project-list"
+        id="project-list"
+        ref={trackRef}
+        role={scrollable ? 'group' : undefined}
+        aria-label={scrollable ? 'Desplazar proyectos' : undefined}
+        tabIndex={scrollable ? 0 : undefined}
+        onKeyDown={onTrackKeyDown}
+      >
+        {children}
+      </div>
+      {scrollable && (
+        <div className="carousel-controls project-carousel-controls">
+          <button className="carousel-arrow" type="button" aria-label="Proyecto anterior" aria-controls="project-list" aria-disabled={!previous} onClick={() => move(-1)}>
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <button className="carousel-arrow" type="button" aria-label="Proyecto siguiente" aria-controls="project-list" aria-disabled={!next} onClick={() => move(1)}>
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+    </>
   );
 }
 

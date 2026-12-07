@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useSpring } from 'framer-motion';
 import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
-import { Carousel, DetailDialog, Header, Reveal, SectionHeading } from './components';
+import { Carousel, DetailDialog, Header, ProjectCarousel, Reveal, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
 import portrait from './assets/joaquin-vera-900.jpg';
 import portraitSmall from './assets/joaquin-vera-432.jpg?inline';
@@ -188,14 +188,14 @@ function Work() {
     <section className="section work-section" id="proyectos" aria-labelledby="proyectos-titulo">
       <div className="wrap">
         <SectionHeading id="proyectos" eyebrow="Lo que he creado" title="Proyectos" accent="destacados" />
-        <div className="project-list">
+        <ProjectCarousel>
           {projects.map(({ image, demo, ...project }) => (
             <article className="card project-card" key={project.title}>
               <Reveal as="figure" className="project-preview">
                 <img
                   src={image.src}
                   srcSet={image.srcSet}
-                  sizes="(max-width: 47rem) 87vw, (max-width: 80rem) 50vw, 40rem"
+                  sizes="(max-width: 47rem) 88vw, (max-width: 80rem) 43vw, 33rem"
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
@@ -220,7 +220,7 @@ function Work() {
               </Reveal>
             </article>
           ))}
-        </div>
+        </ProjectCarousel>
       </div>
     </section>
   );
