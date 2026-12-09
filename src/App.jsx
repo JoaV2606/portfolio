@@ -141,14 +141,14 @@ function About() {
       <div className="wrap about-layout">
         <div className="about-aside">
           <SectionHeading id="sobre-mi" eyebrow="Mi recorrido" title="Sobre" accent="mí" />
-          <div className="about-code" aria-hidden="true">
+          <Reveal className="about-code" delay={0.1} aria-hidden="true">
             <div className="about-code-header"><CodeXml size={18} /> JavaScript</div>
             <div className="about-code-stage">
               {codeExamples.map(({ comment, source }) => (
                 <pre key={comment}><code><span>{comment}</span>{'\n\n'}{source}</code></pre>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
         <Reveal className="about-copy" delay={0.08}>
           <p>Soy {profile.fullName}, con interés en el desarrollo frontend y en la creación de experiencias digitales que integren diseño, tecnología y funcionalidad.</p>
@@ -211,13 +211,13 @@ function Work() {
       <div className="wrap">
         <SectionHeading id="proyectos" eyebrow="Lo que he creado" title="Proyectos" accent="destacados" />
         <ProjectCarousel>
-          {projects.map(({ image, demo, ...project }) => (
-            <article className="card project-card" key={project.title}>
+          {projects.map(({ image, demo, ...project }, index) => (
+            <Reveal as="article" className="card project-card" delay={Math.min(index, 2) * 0.075} key={project.title}>
               <figure className="project-preview">
                 <img
                   src={image.src}
                   srcSet={image.srcSet}
-                  sizes="(max-width: 47rem) 88vw, (max-width: 80rem) 43vw, 33rem"
+                  sizes="(max-width: 649px) 88vw, (max-width: 959px) 43vw, (max-width: 80rem) 28vw, 22rem"
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
@@ -240,7 +240,7 @@ function Work() {
                   {project.repository && <a className="button button-outline" href={project.repository} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />Ver código</a>}
                 </div>
               </div>
-            </article>
+            </Reveal>
           ))}
         </ProjectCarousel>
       </div>
@@ -358,7 +358,7 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="footer-main">
+        <Reveal className="footer-main">
           <div><a className="brand" href="#inicio">{profile.name}<span>.</span></a><p>{profile.role}</p></div>
           <nav aria-label="Navegación del pie de página">
             {navigation.map(([id, title]) => <a key={id} href={'#' + id}>{title}</a>)}
@@ -367,7 +367,7 @@ function Footer() {
           <div className="social-links">
             {social.filter(([url]) => url).map(([url, name, Icon]) => <a className="icon-button" key={name} href={url} target="_blank" rel="noreferrer" aria-label={name}><Icon size={17} /></a>)}
           </div>
-        </div>
+        </Reveal>
         <p className="copyright">© {new Date().getFullYear()} {profile.name} · Hecho con React y Tailwind CSS</p>
       </div>
     </footer>

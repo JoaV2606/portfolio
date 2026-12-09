@@ -49,8 +49,9 @@ export function Reveal({ as = 'div', className, delay = 0, ...props }) {
     <Element
       {...props}
       className={'reveal ' + className}
-      initial={reducedMotion ? false : { opacity: 0.52, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      variants={{ hidden: { opacity: 0.52, y: 12 }, shown: { opacity: 1, y: 0 } }}
+      initial={reducedMotion ? false : 'hidden'}
+      whileInView="shown"
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: reducedMotion ? 0 : 0.62, delay: reducedMotion ? 0 : delay, ease: [0.33, 1, 0.68, 1] }}
     />
@@ -62,7 +63,12 @@ export function SectionHeading({ id, eyebrow, title, accent, description }) {
     <Reveal className="section-heading">
       <p className="eyebrow">{eyebrow}</p>
       <h2 id={id + '-titulo'}>{title} <span>{accent}</span></h2>
-      <div className="heading-rule" aria-hidden="true" />
+      <motion.div
+        className="heading-rule"
+        aria-hidden="true"
+        variants={{ hidden: { '--heading-scale': 0.28 }, shown: { '--heading-scale': 1 } }}
+        transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+      />
       {description && <p className="section-description">{description}</p>}
     </Reveal>
   );
@@ -71,7 +77,7 @@ export function SectionHeading({ id, eyebrow, title, accent, description }) {
 export function ProjectCarousel({ children }) {
   const viewport = useRef(null);
   const inView = useInView(viewport, { amount: 0.3 });
-  const columns = useColumns(2);
+  const columns = useColumns(3);
   const cards = Children.toArray(children);
   const slots = Math.min(columns, cards.length);
   const positions = cards.length > slots ? cards.length : 1;
@@ -114,7 +120,7 @@ export function ProjectCarousel({ children }) {
         className="project-list"
         id="project-list"
         ref={viewport}
-        style={{ '--project-columns': columns }}
+        style={{ '--project-columns': Math.max(slots, 1) }}
         role="group"
         aria-label="Proyectos destacados"
         aria-roledescription={positions > 1 ? 'carrusel' : undefined}
