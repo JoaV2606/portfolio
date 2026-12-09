@@ -1,3 +1,5 @@
+import columScreenshot from './assets/colum-1200.webp';
+import columScreenshotSmall from './assets/colum-512.webp';
 import margenScreenshot from './assets/margen-1200.webp';
 import margenScreenshotSmall from './assets/margen-512.webp?inline';
 import teEstorbasScreenshot from './assets/te-estorbas-1200.jpg';
@@ -56,6 +58,20 @@ export const skills = [
 ];
 
 export const projects = [
+  {
+    title: 'Colum',
+    image: {
+      src: columScreenshotSmall,
+      srcSet: `${columScreenshotSmall} 512w, ${columScreenshot} 1200w`,
+      width: 1200,
+      height: 620,
+      alt: 'Tablero Kanban de Colum con tarjetas distribuidas en listas según su estado',
+    },
+    type: 'Aplicación web', tags: ['JavaScript', 'IndexedDB', 'Kanban'],
+    summary: 'Un espacio para escribir páginas por bloques, gestionar tareas y organizar proyectos en tableros Kanban con tarjetas que se pueden arrastrar y filtrar.',
+    repository: 'https://github.com/JoaV2606/Colum',
+    demo: { url: 'https://joav2606.github.io/Colum/', label: 'Ver demo', icon: ExternalLink },
+  },
   {
     title: 'Margen',
     image: {

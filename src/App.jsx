@@ -1,13 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useSpring } from 'framer-motion';
-import { ArrowDownRight, Copy, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
+import { ArrowDownRight, CodeXml, Copy, Download, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
 import { Carousel, DetailDialog, Header, ProjectCarousel, Reveal, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
 import portrait from './assets/joaquin-vera-900.jpg';
 import portraitSmall from './assets/joaquin-vera-432.jpg?inline';
+import cvFile from './assets/cv-joaquin-vera.pdf?url';
 
 const heroRoles = [profile.role, 'Interfaces web', 'React y JavaScript'];
 const roleHold = 1850;
+
+const codeExamples = [
+  { comment: '// Colum: filtrar tarjetas', source: 'const pendientes = tarjetas.filter(\n  tarjeta => !tarjeta.completada\n);' },
+  { comment: '// Margen: leer notas por bloques', source: 'const notas = bloques.map(\n  bloque => bloque.texto\n);' },
+  { comment: '// Te Estorbas: repetir movimientos', source: 'const copia = historial.slice();\ncopia.forEach(repetirMovimiento);' },
+];
 
 function AnimatedRole() {
   const [text, setText] = useState(profile.role);
@@ -118,6 +125,9 @@ function Hero() {
           <div className="hero-actions">
             <a className="button hero-project-link" href="#proyectos">Ver proyectos <ArrowDownRight size={18} aria-hidden="true" /></a>
             <a className="button button-outline" href="#contacto">Contáctame</a>
+            <a className="button button-outline" href={cvFile} download="CV - Joaquin Rodrigo Vera Chávez.pdf">
+              <Download size={17} aria-hidden="true" /> Descargar CV
+            </a>
           </div>
         </div>
       </div>
@@ -129,7 +139,17 @@ function About() {
   return (
     <section className="section about-section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
       <div className="wrap about-layout">
-        <SectionHeading id="sobre-mi" eyebrow="Mi recorrido" title="Sobre" accent="mí" />
+        <div className="about-aside">
+          <SectionHeading id="sobre-mi" eyebrow="Mi recorrido" title="Sobre" accent="mí" />
+          <div className="about-code" aria-hidden="true">
+            <div className="about-code-header"><CodeXml size={18} /> JavaScript</div>
+            <div className="about-code-stage">
+              {codeExamples.map(({ comment, source }) => (
+                <pre key={comment}><code><span>{comment}</span>{'\n\n'}{source}</code></pre>
+              ))}
+            </div>
+          </div>
+        </div>
         <Reveal className="about-copy" delay={0.08}>
           <p>Soy {profile.fullName}, con interés en el desarrollo frontend y en la creación de experiencias digitales que integren diseño, tecnología y funcionalidad.</p>
           <p>Me enfoco en transformar ideas en interfaces intuitivas, modernas y funcionales, donde cada elemento visual y cada línea de código contribuyan a ofrecer una experiencia de usuario clara y eficiente.</p>
