@@ -66,7 +66,7 @@ export const projects = [
       alt: 'Panel de inicio de Margen con la barra lateral de páginas y las tarjetas de favoritos',
     },
     type: 'Aplicación web', tags: ['JavaScript', 'IndexedDB', 'SQLite'],
-    summary: 'Un espacio de trabajo para escribir notas por bloques, organizar páginas y subpáginas, y llevar el seguimiento de tus tareas.',
+    summary: 'Un entorno digital diseñado para optimizar la organización y productividad, permitiendo crear notas mediante bloques, estructurar información en páginas y subpáginas, y gestionar el seguimiento de tareas de manera clara, intuitiva y eficiente.',
     repository: 'https://github.com/JoaV2606/Margen',
     demo: { url: 'https://joav2606.github.io/Margen/', label: 'Ver demo', icon: ExternalLink },
   },

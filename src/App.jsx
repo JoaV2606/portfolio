@@ -131,8 +131,10 @@ function About() {
       <div className="wrap about-layout">
         <SectionHeading id="sobre-mi" eyebrow="Mi recorrido" title="Sobre" accent="mí" />
         <Reveal className="about-copy" delay={0.08}>
-          <p>Soy {profile.fullName}. Me interesa el desarrollo frontend y cómo el diseño y el código se combinan para crear interfaces que se entiendan al usarlas.</p>
-          <p>Aprendo construyendo. En este portafolio practico con React, y en Te Estorbas probé cómo convertir la idea de rebobinar en una mecánica de juego.</p>
+          <p>Soy {profile.fullName}, con interés en el desarrollo frontend y en la creación de experiencias digitales que integren diseño, tecnología y funcionalidad.</p>
+          <p>Me enfoco en transformar ideas en interfaces intuitivas, modernas y funcionales, donde cada elemento visual y cada línea de código contribuyan a ofrecer una experiencia de usuario clara y eficiente.</p>
+          <p>Mi aprendizaje se basa en la experimentación y el desarrollo de proyectos prácticos. A través de este portafolio, fortalezco mis conocimientos en React y Tailwind CSS, aplicando conceptos de diseño e interacción. Un ejemplo de ello es <em>Te Estorbas</em>, un proyecto en el que exploré cómo convertir el concepto de rebobinar en una mecánica de juego interactiva.</p>
+          <p>Mi objetivo es continuar evolucionando como desarrollador frontend, aportando soluciones digitales que combinen creatividad, pensamiento lógico y orientación a resultados.</p>
         </Reveal>
       </div>
     </section>
