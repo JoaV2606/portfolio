@@ -139,8 +139,12 @@ p { line-height: 1.62; }
 }
 .portrait-frame::before { inset: -1px auto auto -1px; border-width: 2px 0 0 2px; border-top-left-radius: 1rem; }
 .portrait-frame::after { inset: auto -1px -1px auto; border-width: 0 2px 2px 0; border-bottom-right-radius: 1rem; }
-.portrait-window { border-radius: .55rem; overflow: hidden; background: #410e18; }
-.portrait-window img { display: block; aspect-ratio: 3 / 4; width: 100%; height: auto; object-fit: cover; }
+.portrait-window {
+  border-radius: .55rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 51% 34%, #a95653, transparent 70%), linear-gradient(160deg, #683038, #33151e);
+}
+.portrait-window img { display: block; aspect-ratio: 3 / 4; width: 100%; height: auto; object-fit: cover; filter: drop-shadow(0 .55rem 1.1rem #2b0b1678); }
 .hero-copy { min-width: 0; }
 .hero-greeting { color: #eed3c5; font-size: 1rem; font-weight: 500; margin-bottom: .75rem; }
 .hero h1 { font-size: clamp(2.55rem, 5.35vw, 5.15rem); line-height: 1.02; letter-spacing: -.06em; font-weight: 700; }
@@ -272,31 +276,33 @@ p { line-height: 1.62; }
 .carousel-dot span { display: block; width: .45rem; height: .45rem; background: #9c7969; border-radius: .5rem; transition: width .2s, background .2s; }
 .carousel-dot[aria-current] span { width: 1.45rem; background: var(--color-accent); box-shadow: 0 0 10px #ba684840; }
 .project-list {
-  --project-gap: clamp(.85rem, 2vw, 1.4rem);
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - var(--project-gap)) / 2);
-  gap: var(--project-gap);
+  grid-template-columns: minmax(0, 1fr);
   padding: .35rem;
   margin: -.35rem;
-  overflow-x: auto;
-  scroll-padding-inline: .35rem;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: var(--accent-line) transparent;
+  overflow: clip;
+  touch-action: pan-y;
 }
-.project-list:focus-visible { outline-offset: 2px; }
-.project-carousel-controls { justify-content: flex-end; gap: .4rem; }
-.project-carousel-controls .carousel-arrow { border: 1px solid var(--line); }
-.project-carousel-controls .carousel-arrow[aria-disabled="true"] { opacity: .42; cursor: default; background: transparent; color: var(--muted); }
+.project-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(var(--project-columns), minmax(0, 1fr));
+  gap: clamp(.85rem, 2vw, 1.4rem);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+.project-slide[data-active] { z-index: 1; opacity: 1; visibility: visible; }
+.project-list:focus-visible { outline-offset: 1px; }
+.project-carousel-controls { gap: .25rem; }
+.project-carousel-controls .carousel-arrow { border: 1px solid var(--line); border-radius: 50%; }
+.project-carousel-controls .project-playback { margin-inline-start: .35rem; }
 .project-card {
   display: flex;
   flex-direction: column;
   gap: clamp(.8rem, 1.6vw, 1.15rem);
   padding: clamp(.75rem, 1.65vw, 1.2rem);
   background: linear-gradient(136deg, #44201f, #261416 58%);
-  scroll-snap-align: start;
   transition: border-color .25s;
 }
 .project-preview {
@@ -374,7 +380,6 @@ p { line-height: 1.62; }
   .hero::before { --grid-mask: radial-gradient(ellipse 58% 37% at 50% 31%, black, transparent); }
   .hero-layout { grid-template-columns: 1fr; justify-items: center; align-content: center; text-align: center; padding-block: 7rem 4.25rem; gap: 2.4rem; }
   .hero-art { width: min(70%, 17.75rem); justify-self: center; }
-  .project-list { grid-auto-columns: 100%; }
   .hero-description { margin-inline: auto; }
   .hero-role { justify-content: center; }
   .hero-role::after { content: ''; width: 1.65rem; height: 1px; background: currentColor; flex: none; }
@@ -396,6 +401,8 @@ p { line-height: 1.62; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .project-slide { transform: translateX(.65rem); transition: opacity .42s ease, transform .48s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .48s; }
+  .project-slide[data-active] { transform: translateX(0); transition-delay: 0s; }
   .about-code-stage pre { animation: about-code-cycle 15s ease-in-out infinite; }
   .about-code-stage pre:nth-child(2) { animation-delay: -10s; }
   .about-code-stage pre:nth-child(3) { animation-delay: -5s; }
@@ -427,8 +434,9 @@ p { line-height: 1.62; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html, .project-list { scroll-behavior: auto; }
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .project-playback { display: none; }
   .portrait-frame, .hero-project-link svg, .reveal { transform: none !important; }
   .reveal { opacity: 1 !important; }
 }

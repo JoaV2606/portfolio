@@ -1,6 +1,6 @@
 import { Children, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Menu, Pause, Play, X } from 'lucide-react';
 import { navigation, profile } from './content';
 
 export function Header() {
@@ -69,69 +69,100 @@ export function SectionHeading({ id, eyebrow, title, accent, description }) {
 }
 
 export function ProjectCarousel({ children }) {
-  const trackRef = useRef(null);
-  const count = Children.count(children);
-  const [{ previous, next }, setEdges] = useState({ previous: false, next: false });
-  const scrollable = previous || next;
+  const viewport = useRef(null);
+  const inView = useInView(viewport, { amount: 0.3 });
+  const columns = useColumns(2);
+  const cards = Children.toArray(children);
+  const slots = Math.min(columns, cards.length);
+  const positions = cards.length > slots ? cards.length : 1;
+  const [position, setPosition] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const active = position % positions;
 
   useEffect(() => {
-    const track = trackRef.current;
-
-    function updateEdges() {
-      const previous = track.scrollLeft > 1;
-      const next = track.scrollWidth - track.clientWidth - track.scrollLeft > 1;
-      setEdges((current) => current.previous === previous && current.next === next ? current : { previous, next });
-    }
-
-    const observer = new ResizeObserver(updateEdges);
-    observer.observe(track);
-    track.addEventListener('scroll', updateEdges, { passive: true });
-    updateEdges();
-
-    return () => {
-      observer.disconnect();
-      track.removeEventListener('scroll', updateEdges);
-    };
-  }, [count]);
+    if (!inView || positions < 2 || paused || hovered || focused) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const timer = window.setInterval(() => {
+      if (!document.hidden && !preference.matches) {
+        setPosition((current) => (current + 1) % positions);
+      }
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [active, inView, positions, paused, hovered, focused]);
 
   function move(direction) {
-    if (!(direction < 0 ? previous : next)) return;
-    const track = trackRef.current;
-    const [first, second] = track.children;
-    track.scrollBy({ left: direction * (second.offsetLeft - first.offsetLeft) });
+    setPosition((current) => (current + direction + positions) % positions);
   }
 
-  function onTrackKeyDown(event) {
-    if (event.target !== event.currentTarget || !scrollable) return;
+  function onViewportKeyDown(event) {
+    if (event.target !== event.currentTarget || positions < 2) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     move(event.key === 'ArrowLeft' ? -1 : 1);
   }
 
   return (
-    <>
-      <div
+    <div
+      onPointerEnter={(event) => { if (event.pointerType === 'mouse') setHovered(true); }}
+      onPointerLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => setFocused(event.currentTarget.contains(event.relatedTarget))}
+    >
+      <motion.div
         className="project-list"
         id="project-list"
-        ref={trackRef}
-        role={scrollable ? 'group' : undefined}
-        aria-label={scrollable ? 'Desplazar proyectos' : undefined}
-        tabIndex={scrollable ? 0 : undefined}
-        onKeyDown={onTrackKeyDown}
+        ref={viewport}
+        style={{ '--project-columns': columns }}
+        role="group"
+        aria-label="Proyectos destacados"
+        aria-roledescription={positions > 1 ? 'carrusel' : undefined}
+        tabIndex={positions > 1 ? 0 : undefined}
+        onKeyDown={onViewportKeyDown}
+        onPanEnd={(_event, { offset }) => {
+          if (positions > 1 && Math.abs(offset.x) > Math.max(50, Math.abs(offset.y))) {
+            move(offset.x < 0 ? 1 : -1);
+          }
+        }}
       >
-        {children}
-      </div>
-      {scrollable && (
+        {Array.from({ length: positions }, (_, index) => (
+          <div
+            className="project-slide"
+            data-active={index === active || undefined}
+            inert={index !== active}
+            aria-hidden={index !== active || undefined}
+            key={index}
+          >
+            {Array.from({ length: slots }, (_, offset) => cards[(index + offset) % cards.length])}
+          </div>
+        ))}
+      </motion.div>
+      {positions > 1 && (
         <div className="carousel-controls project-carousel-controls">
-          <button className="carousel-arrow" type="button" aria-label="Proyecto anterior" aria-controls="project-list" aria-disabled={!previous} onClick={() => move(-1)}>
-            <ChevronLeft size={20} aria-hidden="true" />
+          <button className="carousel-arrow" type="button" aria-label="Proyecto anterior" aria-controls="project-list" onClick={() => move(-1)}>
+            <ChevronLeft size={18} aria-hidden="true" />
           </button>
-          <button className="carousel-arrow" type="button" aria-label="Proyecto siguiente" aria-controls="project-list" aria-disabled={!next} onClick={() => move(1)}>
-            <ChevronRight size={20} aria-hidden="true" />
+          {Array.from({ length: positions }, (_, index) => (
+            <button
+              className="carousel-dot"
+              type="button"
+              aria-label={'Mostrar proyectos desde la posición ' + (index + 1)}
+              aria-current={index === active ? 'true' : undefined}
+              aria-controls="project-list"
+              key={index}
+              onClick={() => setPosition(index)}
+            ><span /></button>
+          ))}
+          <button className="carousel-arrow" type="button" aria-label="Proyecto siguiente" aria-controls="project-list" onClick={() => move(1)}>
+            <ChevronRight size={18} aria-hidden="true" />
+          </button>
+          <button className="carousel-arrow project-playback" type="button" aria-label={paused ? 'Reanudar reproducción automática' : 'Pausar reproducción automática'} aria-controls="project-list" onClick={() => setPaused((value) => !value)}>
+            {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }
 

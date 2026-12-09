@@ -3,8 +3,8 @@ import { AnimatePresence, motion, useReducedMotion, useSpring } from 'framer-mot
 import { ArrowDownRight, CodeXml, Copy, Download, Github, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
 import { Carousel, DetailDialog, Header, ProjectCarousel, Reveal, SectionHeading } from './components';
 import { navigation, profile, projects, services, skills } from './content';
-import portrait from './assets/joaquin-vera-900.jpg';
-import portraitSmall from './assets/joaquin-vera-432.jpg?inline';
+import portrait from './assets/joaquin-vera-cv-900.webp';
+import portraitSmall from './assets/joaquin-vera-cv-432.webp';
 import cvFile from './assets/cv-joaquin-vera.pdf?url';
 
 const heroRoles = [profile.role, 'Interfaces web', 'React y JavaScript'];
@@ -213,7 +213,7 @@ function Work() {
         <ProjectCarousel>
           {projects.map(({ image, demo, ...project }) => (
             <article className="card project-card" key={project.title}>
-              <Reveal as="figure" className="project-preview">
+              <figure className="project-preview">
                 <img
                   src={image.src}
                   srcSet={image.srcSet}
@@ -225,8 +225,8 @@ function Work() {
                   decoding="async"
                   onError={showImageFallback}
                 />
-              </Reveal>
-              <Reveal className="project-copy" delay={0.08}>
+              </figure>
+              <div className="project-copy">
                 <p className="project-type">{project.type}</p>
                 <h3>{project.title}</h3>
                 <p className="project-summary">{project.summary}</p>
@@ -239,7 +239,7 @@ function Work() {
                   )}
                   {project.repository && <a className="button button-outline" href={project.repository} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" />Ver código</a>}
                 </div>
-              </Reveal>
+              </div>
             </article>
           ))}
         </ProjectCarousel>
